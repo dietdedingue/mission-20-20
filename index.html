@@ -418,7 +418,7 @@ details summary{cursor:pointer;font-weight:600;margin-top:10px}
 <div id="app"><main class="lock"><div class="lockcard"><h1>Mission 20/20</h1><p class="lead">Chargement…</p></div></main></div>
 <script>{
 const PASS_HASH = 8981102138009582;
-const VIDEO = null;
+const VIDEO = {"src": "explication.mp4", "poster": "poster.jpg", "dur": 458.0, "ch": [{"t": "Introduction", "s": 0.0}, {"t": "La machine à nombres", "s": 19.7}, {"t": "Calculer sans perdre de points", "s": 108.7}, {"t": "La courbe", "s": 156.1}, {"t": "Lire sur un graphique", "s": 212.1}, {"t": "Intervalles et inéquations", "s": 257.4}, {"t": "Deux courbes", "s": 337.9}, {"t": "Le tableau de signes", "s": 368.5}, {"t": "Maximum et minimum", "s": 394.6}, {"t": "Le sens de variation", "s": 416.6}, {"t": "Conclusion", "s": 445.3}], "estimate": false};
 // ===== Moteur mathématique : courbes, résolutions graphiques, formats =====
 const M = (() => {
   // Interpolation monotone (PCHIP, Fritsch–Butland) : la courbe passe exactement par les points
@@ -1669,7 +1669,7 @@ function viewHome() {
   return `<main class="wrap">
     <section class="hero"><h1>Contrôle demain&nbsp;: ton plan</h1>${cont}
       <ol class="plan">
-        ${stp('video', vp >= 100, 1, 'Regarder la vidéo', 'Environ 11 min : tout le chapitre, expliqué simplement', VIDEO ? (vp ? vp + ' %' : '') : 'bientôt')}
+        ${stp('video', vp >= 100, 1, 'Regarder la vidéo', (VIDEO ? 'Environ ' + Math.max(1, Math.round(VIDEO.dur / 60)) + ' min' : 'Environ 10 min') + ' : tout le chapitre, expliqué simplement', VIDEO ? (vp ? vp + ' %' : '') : 'bientôt')}
         ${stp('cont', s.done === s.tot, 2, `Faire les ${s.tot} exercices essentiels`, 'Environ 1 h, avec des indices si tu bloques', `${s.done}/${s.tot}`)}
         ${stp('goctrl', P.ctrl.length > 0, 3, 'Passer le contrôle blanc', '45 min, noté sur 20, sans indice', best == null ? '' : fmtScore(best) + '/20')}
         ${stp('memo', false, 4, 'Relire la fiche mémo', 'Ce soir et demain matin, 5 min', '')}
